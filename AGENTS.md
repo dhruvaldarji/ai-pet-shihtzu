@@ -41,3 +41,10 @@ If compatibility or a supported update is unavailable, stop that flow and report
 - Use Conventional Commits. Do not push, publish, change visibility, or rewrite remote history without authorization.
 - Keep one final commit per PR to `main`, with test evidence and explicit untested limitations. When authorized to consolidate, use force-with-lease on the PR branch only. Merge and publication still need owner approval.
 - Keep the software and artwork licenses separate. Preserve third-party license terms.
+
+## Before you open a PR
+
+- **Commit, branch, and PR metadata.** Use a Conventional Commit such as `docs(pet): document merge checks` with a `Refs: AET-3675` footer. Check with `git log origin/main..HEAD --format=%B`. Use `<type>/AET-<n>-<slug>`, a title of `<type>(<scope>): <summary> (AET-<n>)`, and an exact standalone `Refs: AET-<n>` body line. Types are `feat`, `fix`, `chore`, `docs`, `spec`, and `test`. A passing example is `docs/AET-3675-document-merge-checks`, `docs(pet): document merge checks (AET-3675)`, and `Refs: AET-3675`. Check locally with `git branch --show-current` and compare the proposed title and body to this example.
+- **`test`.** Run `bun install --frozen-lockfile && bun run check:setup && bun test tools --timeout 30000 && bun audit --audit-level=high`. Expect zero failing tests and no high-severity advisories. Use `git merge-base --is-ancestor origin/main HEAD` after fetching to confirm the branch satisfies the up-to-date requirement.
+- **Production package.** Run `bun run check:production` for packaging changes, with the prerequisites in [Source and package checks](.github/workflows/ci.yml). Expect the package checks to pass.
+- **Review threads.** Reply to each review thread with the fix commit, linked follow-up, or reason for rejection. Resolve the threads and batch fixes into one push. Check the PR conversation for zero unresolved threads and use `gh pr checks` to confirm CI results.
