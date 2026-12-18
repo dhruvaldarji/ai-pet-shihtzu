@@ -48,3 +48,5 @@ If compatibility or a supported update is unavailable, stop that flow and report
 - **`test`.** Run `bun install --frozen-lockfile && bun run check:setup && bun test tools --timeout 30000 && bun audit --audit-level=high`. Expect zero failing tests and no high-severity advisories. Use `git merge-base --is-ancestor origin/main HEAD` after fetching to confirm the branch satisfies the up-to-date requirement.
 - **Production package.** Run `bun run check:production` for packaging changes, with the prerequisites in [Source and package checks](.github/workflows/ci.yml). Expect the package checks to pass.
 - **Review threads.** Reply to each review thread with the fix commit, linked follow-up, or reason for rejection. Resolve the threads and batch fixes into one push. Check the PR conversation for zero unresolved threads and use `gh pr checks` to confirm CI results.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
