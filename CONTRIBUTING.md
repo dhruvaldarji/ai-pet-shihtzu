@@ -87,3 +87,5 @@ Run the affected tests. Run `bun audit --audit-level=high` when changing depende
 Software contributions use 0BSD. Artwork contributions use CC0 1.0. Third-party material keeps its own terms and needs clear attribution where required.
 
 Be kind and constructive; see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Report security issues using [SECURITY.md](SECURITY.md), not a public bug report. See [MAINTAINERS.md](MAINTAINERS.md) for release responsibilities.
+
+Before opening a PR, run `bun run pr:check` on the committed branch. It checks the one-commit rule, subject and whitespace.
