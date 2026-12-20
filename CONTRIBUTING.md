@@ -88,4 +88,12 @@ Software contributions use 0BSD. Artwork contributions use CC0 1.0. Third-party 
 
 Be kind and constructive; see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Report security issues using [SECURITY.md](SECURITY.md), not a public bug report. See [MAINTAINERS.md](MAINTAINERS.md) for release responsibilities.
 
-Before opening a PR, run `bun run pr:check` on the committed branch. It checks the one-commit rule, subject and whitespace.
+Before opening a PR, run `bun run pr:check` on the committed branch. It checks the one-commit rule, subject and whitespace against `origin/main`.
+
+From a fork, `origin/main` can lag the project's `main` and count commits that are already merged. Add the project as `upstream` once, fetch it, and name that base:
+
+```sh
+git remote add upstream https://github.com/dhruvaldarji/ai-pet-shihtzu.git
+git fetch upstream
+bun run pr:check upstream/main
+```
