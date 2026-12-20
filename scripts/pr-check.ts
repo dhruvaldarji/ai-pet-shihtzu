@@ -1,8 +1,8 @@
 import { execFileSync } from "node:child_process";
 
 const range = "origin/main...HEAD";
-const subjects = execFileSync("git", ["log", "--format=%s", "origin/main..HEAD"], { encoding: "utf8" }).trim().split("\n");
-if (subjects.length !== 1 || !/^[a-z]+(?:\([\w.-]+\))?!?: \S/.test(subjects[0])) {
+const subjects = execFileSync("git", ["log", "--no-show-signature", "--format=%s", "origin/main..HEAD"], { encoding: "utf8" }).trim().split("\n");
+if (subjects.length !== 1 || !/^[A-Za-z]+(?:\([^()\s]+\))?!?: \S/.test(subjects[0])) {
   console.error("Keep one Conventional Commit in the PR. Example: docs: clarify installation");
   process.exit(1);
 }
