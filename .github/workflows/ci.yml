@@ -12,7 +12,31 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
+          fetch-depth: 0
           persist-credentials: false
+      - name: Install pinned check tools
+        run: |
+          set -euo pipefail
+          tools="$RUNNER_TEMP/check-tools"
+          mkdir -p "$tools"
+          cd "$tools"
+          curl --fail --silent --show-error --location --proto '=https' --output gitleaks.tar.gz \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          curl --fail --silent --show-error --location --proto '=https' --output actionlint.tar.gz \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          sha256sum --check <<'SUMS'
+          551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz
+          8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  actionlint.tar.gz
+          SUMS
+          tar -xzf gitleaks.tar.gz gitleaks
+          tar -xzf actionlint.tar.gz actionlint
+          echo "$tools" >> "$GITHUB_PATH"
+      - name: Scan history for secrets
+        run: gitleaks git --redact --no-banner .
+      - name: Check workflows
+        run: actionlint
+      - name: Check install scripts
+        run: shellcheck --severity=warning --exclude=SC1007 install.sh uninstall.sh
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
           bun-version-file: package.json

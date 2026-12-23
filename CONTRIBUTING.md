@@ -80,6 +80,8 @@ Keep exactly one Conventional Commit in the final PR. Before merge, squash any i
 
 Wait for `test` and both `production-artifact` checks to pass. Resolve each review thread before merge.
 
+The `test` check also scans the Git history for secrets (Gitleaks), checks the workflow files (actionlint), and checks `install.sh` and `uninstall.sh` (ShellCheck).
+
 Include exact commands, results, and anything not tested. Run `git diff --check` as well as affected tests. For user-facing guidance, check links and ensure generated package instructions agree with the source documentation. For app claims, record the tested app/version and platform; local filesystem tests alone do not prove playback. Maintainer approval is required to merge or publish; passing CI is not approval.
 
 Run the affected tests. Run `bun audit --audit-level=high` when changing dependencies. Test results do not replace artwork or live display review.
